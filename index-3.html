@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Mandatory Uniform</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #071a36, #123d6b, #eef4fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: min(850px, 100%);
+      background: rgba(255,255,255,0.96);
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin: 5px 0 8px;
+      color: #0b2345;
+      font-size: clamp(28px, 6vw, 52px);
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: #52657d;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .photo-wrap {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      max-width: 620px;
+      cursor: pointer;
+      transition: transform .25s ease;
+    }
+
+    .photo-wrap:hover {
+      transform: scale(1.015);
+    }
+
+    .photo {
+      display: block;
+      width: 100%;
+      border-radius: 20px;
+      border: 6px solid #123d6b;
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+    }
+
+    .hint {
+      margin-top: 13px;
+      color: #5c6d82;
+      font-size: 14px;
+    }
+
+    .question {
+      margin: 25px 0 15px;
+      color: #0b2345;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      min-width: 145px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(0,0,0,.18);
+    }
+
+    #yesBtn { background: #168a55; }
+    #noBtn { background: #c83e4d; }
+
+    #message {
+      min-height: 35px;
+      margin-top: 18px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0b2345;
+    }
+
+    .falling {
+      position: fixed;
+      top: -70px;
+      z-index: 10;
+      pointer-events: none;
+      animation: fall linear forwards;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-70px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: #e9f1fa;
+      color: #123d6b;
+      font-weight: 800;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="badge">OUR GROUP • ONE TEAM • ONE GOAL</div>
+    <h1>OUR MANDATORY UNIFORM</h1>
+    <p class="subtitle">Together we achieve more!</p>
+
+    <div class="photo-wrap" id="photo" title="Click the picture!">
+      <img class="photo" src="group-photo.jpg" alt="Our group wearing the mandatory uniform">
+    </div>
+
+    <p class="hint">Click the picture or choose an answer below.</p>
+
+    <div class="question">Do you like our mandatory uniform?</div>
+
+    <div class="buttons">
+      <button id="yesBtn">YES! 😊</button>
+      <button id="noBtn">NO 😢</button>
+    </div>
+
+    <div id="message"></div>
+  </main>
+
+  <script>
+    const happy = ["😊", "😄", "🥳", "💙", "✨", "⭐", "💫", "🌟"];
+    const sad = ["😢", "😭", "☹️", "💧", "💔", "🥺"];
+
+    function makeFall(items, message) {
+      document.getElementById("message").textContent = message;
+
+      // Create a fun burst of falling emojis/stickers.
+      for (let i = 0; i < 34; i++) {
+        const item = document.createElement("div");
+        item.className = "falling";
+        item.textContent = items[Math.floor(Math.random() * items.length)];
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.fontSize = (22 + Math.random() * 28) + "px";
+        item.style.animationDuration = (3 + Math.random() * 4) + "s";
+        item.style.animationDelay = (Math.random() * 1.5) + "s";
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 8500);
+      }
+    }
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      makeFall(happy, "Yay! 🎉 We love our mandatory uniform! 💙");
+    });
+
+    document.getElementById("noBtn").addEventListener("click", () => {
+      makeFall(sad, "Aww! 😢 Maybe you'll love it next time!");
+    });
+
+    document.getElementById("photo").addEventListener("click", () => {
+      makeFall(happy, "Our group looks great in uniform! 😊💙");
+    });
+  </script>
+</body>
+</html>
